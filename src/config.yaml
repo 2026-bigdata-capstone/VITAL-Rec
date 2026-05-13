@@ -1,0 +1,36 @@
+seed: 42
+
+data:
+  review_gz : "Subscription_Boxes.jsonl.gz"
+  meta_gz : "meta_Subscription_Boxes.jsonl.gz"
+  test_size : 0.2
+  val_size : 0.125
+
+model: 
+  embedding_dim : 64
+  mlp_dims : [128, 64]
+  fusion_dims : [128,64]
+  dropout : 0.15
+
+training: 
+  learning_rate : 0.0005
+  batch_size : 32
+  epochs : 100
+
+early_stopping:
+  monitor : "val_loss"
+  patience : 5
+  min_delta : 0.001
+
+roberta:
+  model_ckpt : "roberta-base"
+  batch_size : 32
+  max_length : 512
+
+vit:
+  model_ckpt : "google/vit-base-patch16-224"
+  batch_size : 32
+
+image:
+  max_workers : 20
+  timeout : 10
